@@ -1,0 +1,42 @@
+name = "workflowai-studio"
+main = "worker.js"
+compatibility_date = "2025-10-01"
+
+# Static frontend bundle built by Vite
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+
+# Cloudflare Workers AI (vision & image generation fallback tier)
+[ai]
+binding = "AI"
+
+# Non-secret runtime configuration (override secrets via `wrangler secret put`)
+[vars]
+LLM_BASE_URL = "https://api.openai.com/v1"
+LLM_MODEL = "gpt-4o"
+VISION_MODEL = "gpt-4o"
+IMAGE_EDIT_MODEL = "studio-image-edit-v3"
+EMAIL_FROM = "WorkflowAI Studio <onboarding@example.com>"
+
+# Replace database_id with the output of: `npx wrangler d1 create workflowai-db`
+[[d1_databases]]
+binding = "DB"
+database_name = "workflowai-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# Create bucket once via: `npx wrangler r2 bucket create workflowai-studio-assets`
+[[r2_buckets]]
+binding = "STUDIO_BUCKET"
+bucket_name = "workflowai-studio-assets"
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.05

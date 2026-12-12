@@ -1,0 +1,10 @@
+# Copy this file to `.dev.vars` for local `npx wrangler dev`
+# In production, configure secrets via `npx wrangler secret put <KEY>`
+
+AUTH_SECRET="replace-with-32-byte-random-hex-secret"
+LLM_API_KEY="sk-your-openai-compatible-api-key"
+RESEND_API_KEY="re_your_resend_transactional_email_key"
+
+# Optional Studio Image Rendering Providers (multi-tier automatic failover)
+FAL_API_KEY=""
+DASHSCOPE_API_KEY=""
